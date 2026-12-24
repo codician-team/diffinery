@@ -25,6 +25,7 @@ export function readPkts(buf: Uint8Array, start = 0, stopAtFlush = false): { pkt
     if (len === 0) {
       pkts.push({ type: "flush" });
       i += 4;
+      if (stopAtFlush) break;
       continue;
     }
     if (len === 1) {
