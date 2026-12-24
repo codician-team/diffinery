@@ -17,8 +17,11 @@ export function readPkts(buf: Uint8Array, start = 0, stopAtFlush = false): { pkt
   const pkts: Pkt[] = [];
   let i = start;
   while (i + 4 <= buf.length) {
-    const len = parseInt(fromUtf8(buf.subarray(i, i + 4)), 16);
-    if (Number.isNaN(len)) throw new Error(`bad pkt-line length at ${i}`);
+    const lengthText = fromUtf8(buf.subarray(i, i + 4));
+    if (!/^[0-9a-fA-F]{4}$/.test(lengthText)) {
+      throw new Error(`bad pkt-line length at ${i}`);
+    }
+    const len = parseInt(lengthText, 16);
     if (len === 0) {
       pkts.push({ type: "flush" });
       i += 4;
