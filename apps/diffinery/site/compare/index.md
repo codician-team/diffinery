@@ -46,6 +46,7 @@ Published list prices for a Linux x64 runner with 2 vCPUs, and what each service
 | WarpBuild | Managed runners, or runners in your own cloud account | $0.004/min ([source](https://www.warpbuild.com/pricing)) | Arm, Windows (from 4 vCPU), macOS | No |
 | RunsOn | Runners in your own AWS account, under an annual license | Your AWS bill; RunsOn estimates about $0.0009/min on spot ([source](https://runs-on.com/pricing/)) | Arm, Windows, GPUs; no macOS | No |
 | Ubicloud | Managed runners on Ubicloud's open-source cloud in Germany | $0.002/min premium (default), $0.00125/min standard ([source](https://www.ubicloud.com/docs/about/pricing)) | Arm | No |
+| Zipline | Managed runners, with a new virtual machine for each job | $0.002/min, billed by the millisecond; 12,000 free vCPU-minutes a month ([source](https://zipline.fast/pricing), checked December 27, 2026) | None | No |
 | **Diffinery** | An open-source git forge whose CI runs GitHub Actions workflows, deployed to your own Cloudflare account | Free and open source (Apache-2.0); you pay Cloudflare for your instance's usage. The default runner has 4 vCPU and 12 GiB | Self-hosted runners | Yes (your instance); its runners also serve repositories on GitHub |
 
 BuildJet, another runner service, has shut down ([source](https://buildjet.com/for-github-actions)).
